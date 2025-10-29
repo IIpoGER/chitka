@@ -1,0 +1,589 @@
+:root {
+    --primary-color: #2c5aa0;
+    --secondary-color: #34a853;
+    --accent-color: #fbbc05;
+    --text-color: #333;
+    --bg-color: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    /* padding-top: 76px; Отступ для фиксированного header */
+}
+
+/* Header */
+.header {
+    transition: all 0.3s ease;
+}
+
+.navbar {
+    background-color: #fff !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--primary-color) !important;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+    color: var(--text-color) !important;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* ===== СТИЛИ ДЛЯ ГЛАВНОГО СЛАЙДЕРА (ЦИТАТЫ) ===== */
+.hero-slider {
+    height: 100vh;
+    position: relative;
+    margin-top: -76px; /* Компенсируем padding-top body */
+}
+
+.hero-slider .slide {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.hero-slider .slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(44, 90, 160, 0.7) 0%, rgba(52, 168, 83, 0.5) 100%);
+}
+
+.hero-slider .slide-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-slider .carousel-indicators {
+    bottom: 30px;
+}
+
+.hero-slider .carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 8px;
+    background-color: rgba(255,255,255,0.5);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.hero-slider .carousel-indicators button.active {
+    background-color: white;
+    transform: scale(1.2);
+}
+
+.hero-slider .carousel-control-prev,
+.hero-slider .carousel-control-next {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.hero-slider .carousel-control-prev:hover,
+.hero-slider .carousel-control-next:hover {
+    background: rgba(255,255,255,0.3);
+    border-color: white;
+}
+
+.hero-slider .carousel-control-prev-icon,
+.hero-slider .carousel-control-next-icon {
+    width: 25px;
+    height: 25px;
+    background-size: 25px 25px;
+}
+
+/* ===== СТИЛИ ДЛЯ СЛАЙДЕРА НОВОСТЕЙ ===== */
+.news-slider-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.news-slider-section .carousel {
+    padding: 0 50px;
+}
+
+.news-slider-section .carousel-inner {
+    padding: 20px 0;
+}
+
+.news-slider-section .news-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.news-slider-section .news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.news-slider-section .card-img-top {
+    transition: transform 0.3s ease;
+}
+
+.news-slider-section .news-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.news-slider-section .carousel-control-prev,
+.news-slider-section .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.news-slider-section .carousel-control-prev:hover,
+.news-slider-section .carousel-control-next:hover {
+    background: #254a8a;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.news-slider-section .carousel-control-prev {
+    left: -25px;
+}
+
+.news-slider-section .carousel-control-next {
+    right: -25px;
+}
+
+.news-slider-section .carousel-control-prev-icon,
+.news-slider-section .carousel-control-next-icon {
+    width: 20px;
+    height: 20px;
+    background-size: 20px 20px;
+}
+
+.news-slider-section .badge {
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+/* ===== СТИЛИ ДЛЯ СЛАЙДЕРА ПАРТНЕРОВ ===== */
+.partners-slider-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.partners-slider-section .carousel {
+    padding: 0 60px;
+}
+
+.partners-slider-section .carousel-inner {
+    padding: 30px 0;
+}
+
+.partners-slider-section .partner-card {
+    transition: all 0.3s ease;
+    padding: 20px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    height: 20vh;
+}
+
+.partners-slider-section .partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.partners-slider-section .partner-card img {
+    transition: all 0.3s ease;
+    border: 3px solid #f8f9fa;
+}
+
+.partners-slider-section .partner-card:hover img {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.partners-slider-section .carousel-control-prev,
+.partners-slider-section .carousel-control-next {
+    width: 45px;
+    height: 45px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.partners-slider-section .carousel-control-prev:hover,
+.partners-slider-section .carousel-control-next:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.partners-slider-section .carousel-control-prev {
+    left: -22px;
+}
+
+.partners-slider-section .carousel-control-next {
+    right: -22px;
+}
+
+.partners-slider-section .carousel-control-prev-icon,
+.partners-slider-section .carousel-control-next-icon {
+    width: 18px;
+    height: 18px;
+    background-size: 18px 18px;
+    filter: invert(0.5);
+}
+
+.partners-slider-section .carousel-control-prev:hover .carousel-control-prev-icon,
+.partners-slider-section .carousel-control-next:hover .carousel-control-next-icon {
+    filter: invert(1);
+}
+
+/* Карточки и контент */
+.card {
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.list-group-item {
+    border: 1px solid #e9ecef;
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem !important;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    border-color: var(--primary-color);
+}
+
+/* Кнопки */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #254a8a;
+    border-color: #254a8a;
+}
+
+/* Анимации */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.slide-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Модель секции */
+.model-section {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.model-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Аккордеон */
+.accordion-button {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(44, 90, 160, 0.1);
+    color: var(--primary-color);
+}
+
+/* Иконки PDF и ссылок */
+.fa-file-pdf {
+    color: #dc3545;
+}
+
+.fa-external-link-alt {
+    color: var(--primary-color);
+}
+
+/* Футер */
+.footer {
+    margin-top: auto;
+}
+
+/* Утилиты */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding-top: 56px;
+    }
+    
+    .hero-slider {
+        height: 70vh;
+        margin-top: -56px;
+    }
+    
+    .hero-slider .slide {
+        height: 70vh;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    /* Адаптивность слайдеров */
+    .news-slider-section .carousel,
+    .partners-slider-section .carousel {
+        padding: 0 30px;
+    }
+    
+    .news-slider-section .carousel-control-prev,
+    .partners-slider-section .carousel-control-prev {
+        left: -15px;
+    }
+    
+    .news-slider-section .carousel-control-next,
+    .partners-slider-section .carousel-control-next {
+        right: -15px;
+    }
+    
+    .hero-slider .carousel-control-prev,
+    .hero-slider .carousel-control-next {
+        width: 45px;
+        height: 45px;
+        margin: 0 10px;
+    }
+    
+    .hero-slider .carousel-control-prev-icon,
+    .hero-slider .carousel-control-next-icon {
+        width: 20px;
+        height: 20px;
+        background-size: 20px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-slider {
+        height: 60vh;
+    }
+    
+    .hero-slider .slide {
+        height: 60vh;
+    }
+    
+    .fs-2 {
+        font-size: 1.5rem !important;
+    }
+    
+    .fs-5 {
+        font-size: 1rem !important;
+    }
+    
+    .news-slider-section .carousel,
+    .partners-slider-section .carousel {
+        padding: 0 15px;
+    }
+    
+    .partners-slider-section .partner-card {
+        padding: 15px;
+    }
+    
+    .partners-slider-section .partner-card img {
+        width: 120px !important;
+        height: 120px !important;
+    }
+}
+
+/* Стили для логотипа */
+.navbar-brand .logo-img {
+    height: 1.5rem; /* 24px если базовый размер 16px */
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover .logo-img {
+    transform: scale(1.05);
+}
+
+/* Адаптивность для логотипа */
+@media (max-width: 768px) {
+    .navbar-brand .logo-img {
+        height: 1.25rem; /* Немного меньше на мобильных */
+    }
+    
+    .navbar-brand span {
+        font-size: 1.1rem; /* Уменьшаем текст логотипа на мобильных */
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand .logo-img {
+        height: 1.125rem; /* Еще меньше на очень маленьких экранах */
+    }
+    
+    .navbar-brand span {
+        font-size: 1rem;
+    }
+}
+
+/* Стили для страницы "О проекте" */
+.team-card {
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.team-photo-placeholder {
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .team-photo-placeholder {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+}
+
+.team-card:hover .team-photo-placeholder i {
+    color: white !important;
+}
+
+.partners-about-section .partner-card-about {
+    transition: all 0.3s ease;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.partners-about-section .partner-card-about:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    background: #f8f9fa;
+}
+
+/* Анимации для accordion */
+.accordion-button:not(.collapsed) {
+    background-color: rgba(44, 90, 160, 0.1);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(44, 90, 160, 0.25);
+    border-color: var(--primary-color);
+}
+
+/* Стили для таблицы этапов */
+.table th {
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.table td {
+    vertical-align: top;
+}
+
+/* Адаптивность для страницы "О проекте" */
+@media (max-width: 768px) {
+    .team-photo-placeholder {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    .partners-about-section .partner-card-about img {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .team-photo-placeholder {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .partners-about-section .partner-card-about {
+        padding: 10px;
+    }
+}
